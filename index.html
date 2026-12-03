@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PromptLens · 视频提示词提炼</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>PromptLens <span class="sub">视频提示词提炼</span></h1>
+  <p class="tagline">把 X 上 AI 视频博主帖子里的提示词、工具和 workflow，一键拆成可复用的卡片。</p>
+</header>
+
+<main>
+  <!-- 1. 粘贴提炼 -->
+  <section class="panel" id="extract-panel">
+    <h2>1 · 粘贴帖子</h2>
+    <textarea id="post-input" rows="7" placeholder="粘贴一条 X 帖子全文（作者、链接一起贴进来更好，会自动识别来源）……"></textarea>
+    <div class="row">
+      <button id="btn-extract" class="btn primary">提炼</button>
+      <button id="btn-sample" class="btn">试一条示例帖子</button>
+      <span id="extract-mode" class="hint"></span>
+    </div>
+    <p id="extract-status" class="status"></p>
+  </section>
+
+  <!-- 2. 提炼结果（可编辑） -->
+  <section class="panel hidden" id="result-panel">
+    <h2>2 · 提炼结果 <span class="hint">先改对，再保存</span></h2>
+    <form id="result-form">
+      <label>提示词原文
+        <span id="prompt-badge" class="badge">原文</span>
+        <textarea id="f-prompt" rows="4"></textarea>
+      </label>
+      <label>工具清单 <span class="hint">用中文逗号或英文逗号分隔</span>
+        <input id="f-tools" type="text">
+      </label>
+      <label>Workflow 步骤 <span class="hint">一行一步</span>
+        <textarea id="f-workflow" rows="4"></textarea>
+      </label>
+      <label>适用场景
+        <input id="f-scenario" type="text">
+      </label>
+      <div class="row2">
+        <label>作者
+          <input id="f-author" type="text" placeholder="如 @dvorahfr">
+        </label>
+        <label>原文链接
+          <input id="f-source" type="text" placeholder="https://x.com/…/status/…">
+        </label>
+      </div>
+      <div class="row">
+        <button type="submit" class="btn primary">保存到卡片库</button>
+        <button type="button" id="btn-discard" class="btn">丢弃</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. 卡片库 -->
+  <section class="panel" id="library-panel">
+    <h2>3 · 卡片库 <span id="card-count" class="hint"></span></h2>
+    <div class="row">
+      <input id="search" type="search" placeholder="关键词搜索（提示词 / 工具 / 场景）">
+      <select id="filter-tool">
+        <option value="">全部工具</option>
+      </select>
+    </div>
+    <div id="cards" class="cards"></div>
+    <p id="empty-hint" class="hint hidden">还没有卡片。粘贴一条帖子提炼，或用示例帖子试试。</p>
+  </section>
+
+  <!-- 4. 导出 / 设置 -->
+  <section class="panel" id="tools-panel">
+    <h2>4 · 导出与设置</h2>
+    <div class="row">
+      <button id="btn-export-json" class="btn">导出全部卡片（JSON）</button>
+      <button id="btn-import-json" class="btn">导入 JSON 备份</button>
+      <input id="import-file" type="file" accept=".json,application/json" class="hidden">
+    </div>
+    <details id="llm-settings">
+      <summary>LLM 提炼（可选 · 自带 Key）</summary>
+      <p class="hint">不填也能用：默认走规则提炼。填了 Key 后，提炼会先走模型、失败时自动回落到规则。Key 只存在本机浏览器 localStorage，不会发给除你填的接口之外的任何地方。</p>
+      <label>接口地址（OpenAI 兼容）
+        <input id="set-endpoint" type="text" placeholder="https://api.openai.com/v1">
+      </label>
+      <label>模型
+        <input id="set-model" type="text" placeholder="gpt-4o-mini">
+      </label>
+      <label>API Key
+        <input id="set-key" type="password" placeholder="sk-…" autocomplete="off">
+      </label>
+      <div class="row">
+        <button id="btn-save-settings" class="btn">保存设置</button>
+        <span id="settings-status" class="status"></span>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>PromptLens · 数据只存在本机浏览器（localStorage），不注册、不上传。Kiroween 2026 投稿作品。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
